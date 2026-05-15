@@ -1,0 +1,98 @@
+@model veterinerklinik.Models.Treatment
+
+@{
+    var type = ViewBag.Type as string ?? "Tedavi";
+    ViewData["Title"] = type + " Ekle";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header @(type == "Aşı" ? "bg-success" : "bg-primary") text-white py-3">
+                    <h4 class="mb-0 text-center">
+                        <i class="fas @(type == "Aşı" ? "fa-syringe" : "fa-file-medical") me-2"></i>Yeni @type Kaydı
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="Type" value="@type" />
+
+                        <div class="mb-4">
+                            <label asp-for="PetId" class="form-label fw-bold">Evcil Hayvan</label>
+                            <select asp-for="PetId" class="form-select form-select-lg rounded-3" 
+                                    asp-items="@(new SelectList(ViewBag.Pets, "Id", "Name"))">
+                                <option value="">Hayvan Seçiniz...</option>
+                            </select>
+                            <span asp-validation-for="PetId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Name" class="form-label fw-bold">@type Adı</label>
+                            <input asp-for="Name" class="form-control form-control-lg rounded-3" 
+                                   placeholder="@(type == "Aşı" ? "Karma Aşı, Kuduz vb." : "Muayene, Ameliyat vb.")" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="AppliedDate" class="form-label fw-bold">Uygulama Tarihi</label>
+                                <input asp-for="AppliedDate" class="form-control form-control-lg rounded-3" type="date" />
+                                <span asp-validation-for="AppliedDate" class="text-danger"></span>
+                            </div>
+                            @if (type == "Aşı")
+                            {
+                                <div class="col-md-6">
+                                    <label asp-for="NextDoseDate" class="form-label fw-bold">Gelecek Doz Tarihi</label>
+                                    <input asp-for="NextDoseDate" class="form-control form-control-lg rounded-3" type="date" />
+                                    <span asp-validation-for="NextDoseDate" class="text-danger"></span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Description" class="form-label fw-bold">Açıklama</label>
+                            <textarea asp-for="Description" class="form-control rounded-3" rows="3" 
+                                      placeholder="Notlarınızı buraya ekleyebilirsiniz..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn @(type == "Aşı" ? "btn-success" : "btn-primary") btn-lg rounded-pill shadow-sm">
+                                <i class="fas fa-save me-2"></i>Kaydet
+                            </button>
+                            <a asp-action="@(type == "Aşı" ? "Vaccinations" : "Index")" class="btn btn-outline-secondary btn-lg rounded-pill">
+                                İptal
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    @if (type == "Aşı")
+    {
+        <script>
+            document.getElementById('AppliedDate').addEventListener('change', function() {
+                var appliedDate = new Date(this.value);
+                if (!isNaN(appliedDate.getTime())) {
+                    // 21 gün sonrası için otomatik öneri
+                    var nextDose = new Date(appliedDate);
+                    nextDose.setDate(appliedDate.getDate() + 21);
+                    
+                    var year = nextDose.getFullYear();
+                    var month = String(nextDose.getMonth() + 1).padStart(2, '0');
+                    var day = String(nextDose.getDate()).padStart(2, '0');
+                    
+                    document.getElementById('NextDoseDate').value = year + '-' + month + '-' + day;
+                }
+            });
+        </script>
+    }
+}

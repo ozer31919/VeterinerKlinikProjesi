@@ -1,0 +1,60 @@
+@model veterinerklinik.Models.Pet
+
+@{
+    ViewData["Title"] = "Yeni Hayvan Kaydı";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-paw me-2"></i>Hayvan Kayıt Formu</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Adı</label>
+                        <input asp-for="Name" class="form-control" placeholder="Örn: Pamuk" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label asp-for="Species" class="form-label">Tür</label>
+                            <input asp-for="Species" class="form-control" placeholder="Örn: Kedi" />
+                            <span asp-validation-for="Species" class="text-danger"></span>
+                        </div>
+                        <div class="col">
+                            <label asp-for="Breed" class="form-label">Cins</label>
+                            <input asp-for="Breed" class="form-control" placeholder="Örn: Van Kedisi" />
+                            <span asp-validation-for="Breed" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="BirthDate" class="form-label">Doğum Tarihi</label>
+                        <input asp-for="BirthDate" class="form-control" type="date" />
+                        <span asp-validation-for="BirthDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Profil Fotoğrafı</label>
+                        <input type="file" name="profileImage" class="form-control" accept="image/*" />
+                        <div class="form-text text-muted small">Maksimum 5MB boyutunda görsel yükleyebilirsiniz.</div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

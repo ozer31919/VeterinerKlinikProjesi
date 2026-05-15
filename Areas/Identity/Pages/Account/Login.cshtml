@@ -1,0 +1,57 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0 text-center"><i class="fas fa-sign-in-alt me-2"></i>Giriş Yap</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form id="account" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+                        
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Email" class="form-control rounded-3" autocomplete="username" aria-required="true" placeholder="isim@ornek.com" />
+                            <label asp-for="Input.Email">E-posta Adresi</label>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password" class="form-control rounded-3" autocomplete="current-password" aria-required="true" placeholder="şifre" />
+                            <label asp-for="Input.Password">Şifre</label>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="checkbox mb-3 d-flex justify-content-between">
+                            <label asp-for="Input.RememberMe" class="form-label">
+                                <input class="form-check-input me-1" asp-for="Input.RememberMe" />
+                                Beni Hatırla
+                            </label>
+                            <a id="forgot-password" asp-page="./ForgotPassword" class="text-decoration-none">Şifremi Unuttum?</a>
+                        </div>
+                        
+                        <div class="d-grid mt-4">
+                            <button id="login-submit" type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm py-3 fw-bold">
+                                GİRİŞ YAP
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light py-3 text-center border-0">
+                    <p class="mb-2 text-muted">Henüz hesabınız yok mu? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="text-primary fw-bold">Kayıt Ol</a></p>
+                    <p class="mb-0"><a id="resend-confirmation" asp-page="./ResendEmailConfirmation" class="text-muted small">Doğrulama e-postasını tekrar gönder</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

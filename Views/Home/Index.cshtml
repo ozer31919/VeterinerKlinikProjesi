@@ -1,0 +1,91 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="hero-section mb-5 animate-fade-in text-start">
+    <div class="container position-relative">
+        <i class="fas fa-paw paw-icon" style="top: -20px; right: 15%;"></i>
+        <i class="fas fa-paw paw-icon" style="bottom: 0; left: 10%; transform: rotate(45deg);"></i>
+        
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0 text-center text-lg-start">
+                <h1 class="display-3 font-weight-bold mb-3 text-white">Pati Dostlarınız Güvende <i class="fas fa-heart text-danger ms-2"></i></h1>
+                <p class="lead mb-5 text-white opacity-90">Modern veteriner klinik yönetim sistemi ile randevularınızı takip edin, aşı takviminizi yönetin.</p>
+                
+                @if (!User.Identity?.IsAuthenticated ?? true)
+                {
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                        <a class="btn btn-vibrant-orange btn-rounded-vibrant shadow-lg" asp-area="Identity" asp-page="/Account/Register">
+                            <i class="fas fa-user-plus me-2"></i>Hemen Kayıt Ol
+                        </a>
+                        <a class="btn btn-vibrant-teal btn-rounded-vibrant shadow-lg" asp-area="Identity" asp-page="/Account/Login">
+                            <i class="fas fa-sign-in-alt me-2"></i>Giriş Yap
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <a class="btn btn-light btn-rounded-vibrant px-5 py-3 shadow" asp-controller="Pet" asp-action="Index">
+                        <i class="fas fa-paw me-2"></i>Panelime Git
+                    </a>
+                }
+            </div>
+            <div class="col-lg-6 d-none d-lg-block text-center">
+                <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=800&q=80" alt="Veteriner Hekim ve Köpek" class="img-fluid rounded-4 shadow-lg hero-img" style="max-height: 400px; object-fit: cover; border: 6px solid rgba(255,255,255,0.3); transition: transform 0.5s ease;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row text-center g-4">
+        <div class="col-md-4">
+            <a asp-controller="Appointment" asp-action="Create" class="text-decoration-none">
+                <div class="card h-100 feature-card overflow-hidden">
+                    <div class="card-img-wrapper" style="overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=500&q=80" class="card-img-top card-custom-img" alt="Randevu Al" style="height: 220px; object-fit: cover; transition: transform 0.5s ease;">
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-calendar-alt fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="text-dark">Kolay Randevu</h4>
+                        <p class="text-muted mb-0">Dilediğiniz klinikten anında randevu alabilirsiniz.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a asp-controller="Treatment" asp-action="Vaccinations" class="text-decoration-none">
+                <div class="card h-100 feature-card overflow-hidden">
+                    <div class="card-img-wrapper" style="overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=500&q=80" class="card-img-top card-custom-img" alt="Aşı Takibi" style="height: 220px; object-fit: cover; transition: transform 0.5s ease;">
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-syringe fa-2x text-success"></i>
+                        </div>
+                        <h4 class="text-dark">Aşı Takibi</h4>
+                        <p class="text-muted mb-0">Dostunuzun aşı tarihlerini asla kaçırmayın.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a asp-controller="Treatment" asp-action="Index" class="text-decoration-none">
+                <div class="card h-100 feature-card overflow-hidden">
+                    <div class="card-img-wrapper" style="overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&q=80" class="card-img-top card-custom-img" alt="Tedavi Geçmişi" style="height: 220px; object-fit: cover; transition: transform 0.5s ease;">
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-file-medical fa-2x text-info"></i>
+                        </div>
+                        <h4 class="text-dark">Tedavi Geçmişi</h4>
+                        <p class="text-muted mb-0">Geçmişteki tüm tıbbi kayıtlar elinizin altında.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

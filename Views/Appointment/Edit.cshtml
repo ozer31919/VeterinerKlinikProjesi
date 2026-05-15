@@ -1,0 +1,53 @@
+@model veterinerklinik.Models.Appointment
+
+@{
+    ViewData["Title"] = "Randevu Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-warning text-dark py-3">
+                <h4 class="mb-0 text-center"><i class="fas fa-edit me-2"></i>Randevu Düzenle</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="Status" />
+                    
+                    <div class="mb-3">
+                        <label asp-for="PetId" class="form-label fw-bold">Hayvan Seçin</label>
+                        <select asp-for="PetId" class="form-select rounded-3" asp-items="ViewBag.PetId"></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ClinicId" class="form-label fw-bold">Klinik Seçin</label>
+                        <select asp-for="ClinicId" class="form-select rounded-3" asp-items="ViewBag.ClinicId"></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="AppointmentDate" class="form-label fw-bold">Tarih ve Saat</label>
+                        <input asp-for="AppointmentDate" class="form-control rounded-3" type="datetime-local" min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                        <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Notes" class="form-label fw-bold">Notlar</label>
+                        <textarea asp-for="Notes" class="form-control rounded-3" rows="3" placeholder="Şikayetinizi veya notunuzu buraya yazın..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg rounded-pill shadow-sm text-dark fw-bold">Güncelle</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-pill">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

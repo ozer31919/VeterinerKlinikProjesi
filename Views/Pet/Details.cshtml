@@ -1,0 +1,101 @@
+@model veterinerklinik.Models.Pet
+
+@{
+    ViewData["Title"] = Model.Name + " - Detaylar";
+}
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a asp-action="Index">Hayvanlarım</a></li>
+    <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+  </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Genel Bilgiler</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Adı:</strong> @Model.Name</li>
+                    <li class="list-group-item"><strong>Tür:</strong> @Model.Species</li>
+                    <li class="list-group-item"><strong>Cins:</strong> @Model.Breed</li>
+                    <li class="list-group-item"><strong>Yaş:</strong> @((DateTime.Now.Year - Model.BirthDate.Year))</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Aşı Takvimi & Yaklaşan Dozlar</h5>
+            </div>
+            <div class="card-body">
+                @if (!Model.Treatments.Any(t => t.Type == "Aşı" && t.NextDoseDate > DateTime.Now))
+                {
+                    <p class="text-muted">Yaklaşan aşı randevusu bulunmuyor.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Aşı Adı</th>
+                                    <th>Gelecek Doz Tarihi</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var t in Model.Treatments.Where(t => t.Type == "Aşı" && t.NextDoseDate > DateTime.Now).OrderBy(t => t.NextDoseDate))
+                                {
+                                    <tr>
+                                        <td>@t.Name</td>
+                                        <td>@t.NextDoseDate?.ToShortDateString()</td>
+                                        <td>
+                                            <span class="badge bg-warning text-dark">Planlandı</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Geçmiş Tedaviler ve Aşılar</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Adı</th>
+                                <th>Tür</th>
+                                <th>Açıklama</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var t in Model.Treatments.OrderByDescending(t => t.AppliedDate))
+                            {
+                                <tr>
+                                    <td>@t.AppliedDate.ToShortDateString()</td>
+                                    <td>@t.Name</td>
+                                    <td>@t.Type</td>
+                                    <td>@t.Description</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

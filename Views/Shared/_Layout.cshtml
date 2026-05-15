@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Veteriner Klinik</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light mb-3">
+            <div class="container">
+                <a class="navbar-brand font-weight-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-paw text-primary me-2"></i><b>VeterinerKlinik</b>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Pet" asp-action="Index">Hayvanlarım</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Appointment" asp-action="Index">Randevularım</a>
+                            </li>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-primary font-weight-bold" asp-area="" asp-controller="Admin" asp-action="Dashboard">Yönetim Paneli</a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3 animate-fade-in">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer mt-auto py-5 bg-white border-top shadow-sm">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="text-primary fw-bold mb-3"><i class="fas fa-hospital me-2"></i>VeterinerKlinik</h5>
+                    <p class="text-muted small">Evcil dostlarınız için modern tıbbi hizmetler ve sevgi dolu bir yaklaşım sunuyoruz.</p>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-muted me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-muted me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">İletişim Bilgileri</h5>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt text-primary me-2"></i>Merkez Mah. Pati Sok. No:12, İstanbul</li>
+                        <li class="mb-2"><i class="fas fa-phone-alt text-primary me-2"></i>+90 (212) 555 0123</li>
+                        <li class="mb-2"><i class="fas fa-envelope text-primary me-2"></i>info@veterinerklinik.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">Çalışma Saatleri</h5>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="d-flex justify-content-between mb-2">
+                            <span>Pazartesi - Cuma:</span>
+                            <span class="fw-bold">09:00 - 19:00</span>
+                        </li>
+                        <li class="d-flex justify-content-between mb-2">
+                            <span>Cumartesi:</span>
+                            <span class="fw-bold">10:00 - 17:00</span>
+                        </li>
+                        <li class="d-flex justify-content-between">
+                            <span>Pazar:</span>
+                            <span class="text-danger fw-bold">Acil Servis</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

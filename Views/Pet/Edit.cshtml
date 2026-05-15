@@ -1,0 +1,69 @@
+@model veterinerklinik.Models.Pet
+
+@{
+    ViewData["Title"] = "Hayvan Bilgilerini Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-warning text-dark py-3">
+                <h4 class="mb-0 text-center"><i class="fas fa-edit me-2"></i>@Model.Name - Bilgileri Düzenle</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="OwnerId" />
+                    <input type="hidden" asp-for="ImageUrl" />
+                    
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-bold">Adı</label>
+                        <input asp-for="Name" class="form-control rounded-3" placeholder="Örn: Pamuk" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label asp-for="Species" class="form-label fw-bold">Tür</label>
+                            <input asp-for="Species" class="form-control rounded-3" placeholder="Örn: Kedi" />
+                            <span asp-validation-for="Species" class="text-danger"></span>
+                        </div>
+                        <div class="col">
+                            <label asp-for="Breed" class="form-label fw-bold">Cins</label>
+                            <input asp-for="Breed" class="form-control rounded-3" placeholder="Örn: Van Kedisi" />
+                            <span asp-validation-for="Breed" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="BirthDate" class="form-label fw-bold">Doğum Tarihi</label>
+                        <input asp-for="BirthDate" class="form-control rounded-3" type="date" />
+                        <span asp-validation-for="BirthDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Yeni Profil Fotoğrafı Yükle</label>
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <div class="mb-2">
+                                <img src="@Model.ImageUrl" alt="Mevcut Fotoğraf" class="rounded shadow-sm" style="height: 60px; object-fit: cover;" />
+                            </div>
+                        }
+                        <input type="file" name="profileImage" class="form-control rounded-3" accept="image/*" />
+                        <div class="form-text text-muted small">Yeni bir fotoğraf seçerseniz eskisiyle değiştirilir.</div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg rounded-pill shadow-sm text-dark fw-bold">Güncelle</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-pill">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

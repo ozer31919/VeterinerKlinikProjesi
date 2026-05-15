@@ -1,0 +1,78 @@
+@model IEnumerable<veterinerklinik.Models.Treatment>
+
+@{
+    ViewData["Title"] = "Aşı Takibi";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-syringe text-success me-2"></i>Aşı Takibi</h2>
+        <a asp-action="Create" asp-route-type="Aşı" class="btn btn-success rounded-pill px-4">
+            <i class="fas fa-plus me-2"></i>Yeni Kayıt Ekle
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz kayıtlı bir aşı kaydı bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Evcil Hayvan</th>
+                        <th>Aşı Adı</th>
+                        <th>Uygulama Tarihi</th>
+                        <th>Gelecek Doz Tarihi</th>
+                        <th>Durum</th>
+                        <th class="text-center">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var isOverdue = item.NextDoseDate.HasValue && item.NextDoseDate < DateTime.Now;
+                        <tr>
+                            <td>
+                                <strong>@item.Pet?.Name</strong>
+                            </td>
+                            <td>@item.Name</td>
+                            <td>@item.AppliedDate.ToShortDateString()</td>
+                            <td>@(item.NextDoseDate?.ToShortDateString() ?? "-")</td>
+                            <td>
+                                @if (isOverdue)
+                                {
+                                    <span class="badge bg-danger">Gecikmiş</span>
+                                }
+                                else if (item.NextDoseDate.HasValue)
+                                {
+                                    <span class="badge bg-success">Planlandı</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Tamamlandı</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" title="Düzenle">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Bu aşı kaydını silmek istediğinize emin misiniz?');" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger ms-1" title="Sil">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

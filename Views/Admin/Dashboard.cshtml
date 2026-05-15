@@ -1,0 +1,269 @@
+@model IEnumerable<veterinerklinik.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<h1 class="mb-4">Yönetim Paneli</h1>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-body p-4 bg-primary text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Kayıtlı Hayvan</p>
+                        <h2 class="fw-bold mb-0">@ViewBag.Stats.PetCount</h2>
+                    </div>
+                    <i class="fas fa-paw fa-3x opacity-25"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-body p-4 bg-info text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Kayıtlı Sahip</p>
+                        <h2 class="fw-bold mb-0">@ViewBag.Stats.UserCount</h2>
+                    </div>
+                    <i class="fas fa-users fa-3x opacity-25"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-body p-4 bg-success text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Toplam Randevu</p>
+                        <h2 class="fw-bold mb-0">@ViewBag.Stats.AppointmentCount</h2>
+                    </div>
+                    <i class="fas fa-calendar-check fa-3x opacity-25"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-header bg-white py-3 border-0">
+                <h5 class="fw-bold mb-0 text-dark"><i class="fas fa-clock text-primary me-2"></i>Son Randevu Talepleri</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="px-4">Tarih</th>
+                                <th>Hayvan</th>
+                                <th>Klinik</th>
+                                <th>Durum</th>
+                                <th class="text-end px-4">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var app in Model)
+                            {
+                                <tr>
+                                    <td class="px-4">
+                                        <div class="small fw-bold">@app.AppointmentDate.ToShortDateString()</div>
+                                        <div class="small text-muted">@app.AppointmentDate.ToShortTimeString()</div>
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold text-dark">@app.Pet?.Name</span>
+                                    </td>
+                                    <td>@app.Clinic?.Name</td>
+                                    <td>
+                                        <span class="badge rounded-pill px-3 @(app.Status == "Onaylandı" ? "bg-success bg-opacity-10 text-success" : (app.Status == "Beklemede" ? "bg-warning bg-opacity-10 text-warning" : (app.Status == "İptal Edildi" ? "bg-danger bg-opacity-10 text-danger" : "bg-info bg-opacity-10 text-info"))) ">
+                                            @app.Status
+                                        </span>
+                                    </td>
+                                    <td class="text-end px-4">
+                                        <div class="btn-group">
+                                            @if (app.Status == "Beklemede")
+                                            {
+                                                <form asp-action="ApproveAppointment" asp-route-id="@app.Id" method="post" style="display:inline;">
+                                                    <button type="submit" class="btn btn-sm btn-success rounded-start-pill" title="Onayla"><i class="fas fa-check"></i></button>
+                                                </form>
+                                                <form asp-action="CancelAppointment" asp-route-id="@app.Id" method="post" style="display:inline;">
+                                                    <button type="submit" class="btn btn-sm btn-danger rounded-end-pill" title="İptal Et"><i class="fas fa-times"></i></button>
+                                                </form>
+                                            }
+                                            else if (app.Status == "Onaylandı")
+                                            {
+                                                <form asp-action="CompleteAppointment" asp-route-id="@app.Id" method="post" style="display:inline;">
+                                                    <button type="submit" class="btn btn-sm btn-info rounded-pill" title="Tamamla"><i class="fas fa-flag-checkered"></i></button>
+                                                </form>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-header bg-white py-3 border-0">
+                <h5 class="fw-bold mb-0 text-dark"><i class="fas fa-calendar-day text-primary me-2"></i>Bugünün Yaklaşan Randevuları</h5>
+            </div>
+            <div class="card-body p-3">
+                @{
+                    var todayApps = Model.Where(a => a.AppointmentDate.Date == DateTime.Today && a.Status == "Onaylandı").OrderBy(a => a.AppointmentDate).Take(5);
+                }
+                @if (!todayApps.Any())
+                {
+                    <div class="text-center py-5">
+                        <i class="fas fa-mug-hot fa-3x text-muted opacity-25 mb-3"></i>
+                        <h6 class="text-muted fw-bold">Bugün dinlenme günü!</h6>
+                        <p class="text-muted small mb-0">Bugün için planlanmış herhangi bir randevunuz bulunmuyor. Bir kahve molası verebilirsiniz.</p>
+                    </div>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var app in todayApps)
+                        {
+                            <li class="list-group-item px-0 py-3 border-0 border-bottom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-pill px-2 py-1 small fw-bold me-3">
+                                            @app.AppointmentDate.ToShortTimeString()
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold small">@app.Pet?.Name</div>
+                                            <div class="text-muted" style="font-size: 11px;">@app.Clinic?.Name</div>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-muted opacity-25 small"></i>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+            <div class="card-header bg-white py-3 border-0">
+                <h5 class="fw-bold mb-0 text-dark"><i class="fas fa-chart-line text-success me-2"></i>Aylık Gelir/Gider Analizi</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="financeChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+            <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0 text-dark"><i class="fas fa-syringe text-danger me-2"></i>Hızlı Aksiyonlar</h5>
+                <span class="badge bg-danger rounded-pill">Aşı Zamanı Gelenler</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    @if (ViewBag.UpcomingVaccinations != null)
+                    {
+                        var vaccs = (IEnumerable<veterinerklinik.Models.Treatment>)ViewBag.UpcomingVaccinations;
+                        if (!vaccs.Any())
+                        {
+                            <div class="text-center py-4">
+                                <i class="fas fa-check-circle fa-2x text-success opacity-50 mb-2"></i>
+                                <p class="text-muted small mb-0">Yaklaşan aşı bulunmuyor.</p>
+                            </div>
+                        }
+                        else
+                        {
+                            foreach (var v in vaccs)
+                            {
+                                var daysLeft = (v.NextDoseDate!.Value - DateTime.Now).Days;
+                                <div class="list-group-item px-4 py-3 border-bottom">
+                                    <div class="d-flex w-100 justify-content-between align-items-center">
+                                        <h6 class="mb-1 fw-bold">@v.Pet?.Name <small class="text-muted fw-normal">(@v.Name)</small></h6>
+                                        <small class="text-danger fw-bold"><i class="fas fa-clock me-1"></i>@daysLeft gün kaldı</small>
+                                    </div>
+                                    <p class="mb-1 small text-muted">@v.NextDoseDate.Value.ToShortDateString()</p>
+                                </div>
+                            }
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var ctx = document.getElementById('financeChart').getContext('2d');
+            
+            // Verileri ViewBag'den alıyoruz
+            var months = @Html.Raw(Json.Serialize(ViewBag.Months));
+            var income = @Html.Raw(Json.Serialize(ViewBag.MonthlyIncome));
+            var expense = @Html.Raw(Json.Serialize(ViewBag.MonthlyExpense));
+
+            var financeChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: months,
+                    datasets: [
+                        {
+                            label: 'Gelir (₺)',
+                            data: income,
+                            backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            borderWidth: 1,
+                            borderRadius: 5
+                        },
+                        {
+                            label: 'Gider (₺)',
+                            data: expense,
+                            backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            borderWidth: 1,
+                            borderRadius: 5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}
