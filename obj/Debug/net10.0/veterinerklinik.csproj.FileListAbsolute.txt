@@ -401,4 +401,5 @@ C:\Users\ozer5\Desktop\veterinerklinik\obj\Debug\net10.0\refint\veterinerklinik.
 C:\Users\ozer5\Desktop\veterinerklinik\obj\Debug\net10.0\veterinerklinik.pdb
 C:\Users\ozer5\Desktop\veterinerklinik\obj\Debug\net10.0\veterinerklinik.genruntimeconfig.cache
 C:\Users\ozer5\Desktop\veterinerklinik\obj\Debug\net10.0\ref\veterinerklinik.dll
-C:\Users\ozer5\Desktop\veterinerklinik\obj\Debug\net10.0\compressed\2y34ceke3g-{0}-lntmxresh9-lntmxresh9.gz
+C:\Users\ozer5\Desktop\veterinerklinik\obj\Debug\net10.0\veterinerklinik.sourcelink.json
+C:\Users\ozer5\Desktop\veterinerklinik\obj\Debug\net10.0\compressed\2y34ceke3g-{0}-l77c2m0gqs-l77c2m0gqs.gz

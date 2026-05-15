@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("veterinerklinik")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1f3771518b60f0980b46df2e93067066b4282472")]
 [assembly: System.Reflection.AssemblyProductAttribute("veterinerklinik")]
 [assembly: System.Reflection.AssemblyTitleAttribute("veterinerklinik")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
